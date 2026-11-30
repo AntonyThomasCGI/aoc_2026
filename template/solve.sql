@@ -1,6 +1,6 @@
 WITH RECURSIVE
 content AS (
-	SELECT readfile('example.txt') AS data
+	SELECT CAST(readfile('example.txt') AS TEXT) AS data
 ),
 lines AS (
 	SELECT 1 AS line_number,
