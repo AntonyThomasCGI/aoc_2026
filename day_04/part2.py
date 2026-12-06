@@ -2,16 +2,13 @@ from dataclasses import dataclass
 from collections import defaultdict
 
 
-"""dict of required length to list of indices"""
-type PossibleIndices = dict[int, int]
-
-
-@dataclass
+@dataclass(slots=True, frozen=True)
 class BarcodeTarget:
     """BarcodeTarget stores `possible_indices` for a particular `color` at `idx`."""
     color: str
     idx: int
-    possible_indices: PossibleIndices
+    # <instruction length>: <instruction index>
+    possible_indices: dict[int, int]
 
 
 def get_barcode_target(color: str, target_idx: int) -> BarcodeTarget:
@@ -58,4 +55,3 @@ def solve():
 
 if __name__ == "__main__":
     raise SystemExit(solve())
-
