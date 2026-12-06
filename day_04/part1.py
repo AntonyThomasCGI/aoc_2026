@@ -4,31 +4,15 @@ from collections import defaultdict
 
 @dataclass(slots=True, frozen=True)
 class BarcodeTarget:
-    """BarcodeTarget stores `possible_indices` for a particular `color` at `idx`."""
     color: str
     idx: int
-    # <instruction length>: <instruction index>
-    possible_indices: dict[int, int]
-
-
-def get_barcode_target(color: str, target_idx: int) -> BarcodeTarget:
-    # There will be one possible index per possible length (l) from 1 -> `target_idx`.
-    # If l is a factor of `target_idx`, index and length will be equal, otherwise
-    # index is `target_idx` % l
-    possible_indices = {
-        l: idx for l in range(1, target_idx + 1)
-        if (idx := l if target_idx % l == 0 else target_idx % l)
-    }
-    return BarcodeTarget(
-        color=color, idx=target_idx, possible_indices=possible_indices
-    )
 
 
 def solve():
     running_total = 0
     for barcode in open("input.txt"):
         targets = [
-            get_barcode_target(color, i)
+            BarcodeTarget(color=color, idx=i)
             for i, color in enumerate(barcode.strip("\n"), start=1)
             if color != "?"
         ]
@@ -37,26 +21,27 @@ def solve():
             continue
 
         # Find the minimum length which contains a unique index for each target at that length
-        min_length = len({bt.color for bt in targets})
+        length = len({bt.color for bt in targets})
         while True:
             used_indices = set()
             used_by_color = defaultdict(set)
             for target in targets:
                 used = used_indices - used_by_color[target.color]
-                i = target.idx if target.idx < min_length else min_length
-                candidate = target.possible_indices[i]
-                if candidate in used:
-                    min_length += 1
+                # There is one possible idx location for each given `length`, calculate
+                idx = target.idx if target.idx < length else (
+                    length if target.idx % length == 0 else target.idx % length
+                )
+                if idx in used:
+                    length += 1
                     break
 
-                used_by_color[target.color].add(candidate)
-                used_indices.add(candidate)
+                used_by_color[target.color].add(idx)
+                used_indices.add(idx)
             else:
                 break
 
-        running_total += min_length
+        running_total += length
 
-    running_total
     print(f"part 1: {running_total}")
 
 
