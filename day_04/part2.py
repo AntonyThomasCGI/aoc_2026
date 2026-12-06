@@ -17,7 +17,7 @@ def solve():
     ]
 
     # Find the minimum length which contains a unique index for each target at that length
-    length = len({bt.color for bt in targets})
+    length = 1
     while True:
         used_indices = set()
         used_by_color = defaultdict(set)

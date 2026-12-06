@@ -16,12 +16,9 @@ def solve():
             for i, color in enumerate(barcode.strip("\n"), start=1)
             if color != "?"
         ]
-        if not targets:
-            running_total += 1
-            continue
 
         # Find the minimum length which contains a unique index for each target at that length
-        length = len({bt.color for bt in targets})
+        length = 1
         while True:
             used_indices = set()
             used_by_color = defaultdict(set)
