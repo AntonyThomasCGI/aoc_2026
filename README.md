@@ -1,5 +1,5 @@
 # Advent of Code 2026
 
-This repo contains my solutions.
+My solutions for advent of code 2026. Solutions assume an input.txt file inside the current working directory containing the puzzle input.
 
 More info: https://adventofcode.com/2026
