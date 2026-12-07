@@ -20,7 +20,7 @@ class LightTracker(defaultdict):
                 self[target_id].add(source_id)
 
     def disconnect_lights(self, source_ids: list[str], target_ids: list[str]):
-        """Disconnect source ID lights to target ID lights."""
+        """Disconnect source ID lights from target ID lights."""
         for source_id in list(source_ids):
             for target_id in list(target_ids):
                 self[target_id].remove(source_id)
