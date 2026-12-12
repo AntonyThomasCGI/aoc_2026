@@ -95,15 +95,8 @@ def orient_grid(grid: Grid) -> Grid:
     raise AssertionError("Could not orient grid :^(")
 
 
-def solve():
-    lights = defaultdict(set)
-    for line in open("input.txt"):
-        src_ids, tgt_ids = (x.split(",") for x in line.strip("\n").split("-"))
-        for src_id in src_ids:
-            for tgt_id in tgt_ids:
-                lights[src_id].add(tgt_id)
-                lights[tgt_id].add(src_id)
-
+def layout_grid(lights: defaultdict[set]) -> Grid:
+    """Layout the lights into a grid."""
     grid_size = int(math.sqrt(len(lights)))
     grid = Grid(grid_size, grid_size)
 
@@ -134,6 +127,19 @@ def solve():
             grid[y][x] = light
             prev_light = light
 
+    return grid
+
+
+def solve():
+    lights = defaultdict(set)
+    for line in open("input.txt"):
+        src_ids, tgt_ids = (x.split(",") for x in line.strip("\n").split("-"))
+        for src_id in src_ids:
+            for tgt_id in tgt_ids:
+                lights[src_id].add(tgt_id)
+                lights[tgt_id].add(src_id)
+
+    grid = layout_grid(lights)
     oriented_grid = orient_grid(grid)
 
     ay, ax = ANCHORS["1"]
