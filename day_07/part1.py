@@ -34,8 +34,7 @@ class Instruction:
 
     def resolve(self, dependency: str) -> tuple[int, int]:
         instruction = INSTRUCTION_CACHE[dependency]
-        pos = instruction.get_position()
-        return pos
+        return instruction.get_position()
 
     @lru_cache
     def get_position(self) -> tuple[int, int]:
